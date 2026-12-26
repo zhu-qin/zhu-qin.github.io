@@ -148,20 +148,28 @@ class World {
     }
 
     render(context) {
-        let gameCamera = this.handler.getGameCamera()
+        const gameCamera = this.handler.getGameCamera();
+        const game = this.handler.getGame();
 
-        let xStart = Math.max(0, Math.floor(gameCamera.xOffSet/Tile.TILE_WIDTH));
-        let xEnd = Math.min(this.worldWidth, Math.floor((gameCamera.xOffSet + this.handler.getGame().width)/Tile.TILE_WIDTH + 1));
+        const camX = Math.floor(gameCamera.xOffSet);
+        const camY = Math.floor(gameCamera.yOffSet);
 
-        let yStart = Math.max(0, Math.floor(gameCamera.yOffSet/Tile.TILE_HEIGHT));
-        let yEnd = Math.min(this.worldHeight, Math.floor((gameCamera.yOffSet + this.handler.getGame().height)/Tile.TILE_HEIGHT + 1));
+        const xStart = Math.max(0, Math.floor(gameCamera.xOffSet / Tile.TILE_WIDTH));
+        const xEnd = Math.min(this.worldWidth, Math.floor((gameCamera.xOffSet + game.width) / Tile.TILE_WIDTH + 1));
 
-          for (let y = yStart; y < yEnd; y ++) {
+        const yStart = Math.max(0, Math.floor(gameCamera.yOffSet / Tile.TILE_HEIGHT));
+        const yEnd = Math.min(this.worldHeight, Math.floor((gameCamera.yOffSet + game.height) / Tile.TILE_HEIGHT + 1));
+
+        for (let y = yStart; y < yEnd; y++) {
             for (let x = xStart; x < xEnd; x++) {
-                let tileToRender = this.getTile(x,y)
-                tileToRender.render(context, 
-                    Math.floor(x*Tile.TILE_WIDTH - this.handler.getGameCamera().xOffSet), 
-                    Math.floor(y*Tile.TILE_HEIGHT - this.handler.getGameCamera().yOffSet));
+                const tileToRender = this.getTile(x, y);
+                if (tileToRender) {
+                    tileToRender.render(
+                        context,
+                        x * Tile.TILE_WIDTH - camX,
+                        y * Tile.TILE_HEIGHT - camY
+                    );
+                }
             }
         }
 
