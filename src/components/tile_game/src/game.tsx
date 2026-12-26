@@ -43,27 +43,26 @@ class Game {
         if (!ctx) {
             throw new Error("Could not initialize 2D context.");
         }
-        ctx.reset();
-        this.context = ctx;
-        this.handler = new Handler(this);
-        this.gameCamera = new GameCamera(this.handler, 0, 0);
-        this.keyManager = new KeyManager(this.handler);
-        this.mouseManager = new MouseManager(this.handler);
-        this.gameState = new GameState(this.handler);
-        this.ui = new UI(this.handler);
-
-        State.setState(this.gameState);
-
+            ctx.reset();
+            this.context = ctx;
+            this.handler = new Handler(this);
+            this.gameCamera = new GameCamera(this.handler, 0, 0);
+            this.keyManager = new KeyManager(this.handler);
+            this.mouseManager = new MouseManager(this.handler);
+            this.ui = new UI(this.handler);
+            this.gameState = new GameState(this.handler);
+            State.setState(this.gameState);
+    
         const startFunction = () => {
             // Abort if React unmounted this instance while images were still loading
             if (this.destroyed) return;
-
             Assets.init();
+            
             this.start();
             this.pauseGame();
         };
 
-        Images.loadImages(this.context, startFunction);
+        Images.loadImages(this.context, startFunction.bind(this));
     }
 
     start() {

@@ -8,7 +8,6 @@ function GameScreen() {
         if (!canvasRef.current) return;
 
         const game = new Game(800,800,canvasRef.current);
-        game.start();
 
         return () => {
             game.destroy();
