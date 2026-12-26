@@ -45,6 +45,12 @@ class Game {
         }
             ctx.reset();
             this.context = ctx;
+            
+        const startFunction = () => {
+            // Abort if React unmounted this instance while images were still loading
+            if (this.destroyed) return;
+            Assets.init();
+
             this.handler = new Handler(this);
             this.gameCamera = new GameCamera(this.handler, 0, 0);
             this.keyManager = new KeyManager(this.handler);
@@ -52,17 +58,12 @@ class Game {
             this.ui = new UI(this.handler);
             this.gameState = new GameState(this.handler);
             State.setState(this.gameState);
-    
-        const startFunction = () => {
-            // Abort if React unmounted this instance while images were still loading
-            if (this.destroyed) return;
-            Assets.init();
             
             this.start();
             this.pauseGame();
         };
 
-        Images.loadImages(this.context, startFunction.bind(this));
+        Images.loadImages(this.context, startFunction);
     }
 
     start() {
