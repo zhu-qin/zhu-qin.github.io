@@ -1,5 +1,5 @@
 import React from 'react';
-import IntroductionView from '../introduction_view/IntroductionView.js';
+import IntroductionView from '../introduction_view/IntroductionView.jsx';
 
 const formStyle = {
   padding: '20px',

@@ -1,5 +1,5 @@
-import Entity from './entity'
-import Images from '../assets/images'
+import Entity from './entity.jsx'
+import Images from '../assets/images.jsx'
 
 class Explosion extends Entity {
   constructor(initialState) {

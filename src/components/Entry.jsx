@@ -1,9 +1,9 @@
 import React from 'react'
 import ReactDOM from 'react-dom'
 import { createRoot } from 'react-dom/client';
-import Route from './router/Route.js'
-import Router from './router/Router.js'
-import Views from './Views.js'
+import Route from './router/Route.jsx'
+import Router from './router/Router.jsx'
+import Views from './Views.jsx'
 
 const routes = Object.keys(Views).map((view, index) => {
   return (

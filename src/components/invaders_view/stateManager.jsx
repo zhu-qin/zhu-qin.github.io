@@ -1,7 +1,7 @@
-import MenuState from './gameState/menuState'
-import PlayingState from './gameState/playingState'
-import KeyManager from './keyManager'
-import SpaceInvadersConfig from './spaceInvadersConfig'
+import MenuState from './gameState/menuState.jsx'
+import PlayingState from './gameState/playingState.jsx'
+import KeyManager from './keyManager.jsx'
+import SpaceInvadersConfig from './spaceInvadersConfig.jsx'
 
 class StateManager {
   constructor(init) {

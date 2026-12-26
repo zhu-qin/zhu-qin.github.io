@@ -1,5 +1,5 @@
 import React from 'react';
-import Views from './Views.js';
+import Views from './Views.jsx';
 
 
 function Links() {

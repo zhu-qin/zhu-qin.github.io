@@ -1,5 +1,5 @@
 import React from 'react';
-import Links from '../Links.js';
+import Links from '../Links.jsx';
 
 class LeftPanelSpaceInvaders extends React.Component {
   constructor(props) {

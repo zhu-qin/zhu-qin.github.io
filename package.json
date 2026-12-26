@@ -4,13 +4,16 @@
   "private": true,
   "scripts": {
     "start": "webpack serve --mode development",
-    "build": "webpack --mode production",
     "test": "jest",
-    "lint": "eslint src/**/*.js"
+    "lint": "eslint src/**/*.js",
+     "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "watch": "vite build --watch"
   },
   "dependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "webpack": "^5.0.0",
@@ -24,7 +27,12 @@
     "eslint-plugin-react": "^7.0.0",
     "html-webpack-plugin": "^5.0.0",
     "style-loader": "^3.0.0",
-    "css-loader": "^6.0.0"
+    "css-loader": "^6.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.4.6"
   },
   "eslintConfig": {
     "extends": [
@@ -53,5 +61,8 @@
     ">0.2%",
     "not dead",
     "not op_mini all"
-  ]
+  ],
+  
+  "type": "module"
+
 }

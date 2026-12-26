@@ -28,4 +28,4 @@ const Images = {
   }
 };
 
-module.exports = Images;
+export default Images;

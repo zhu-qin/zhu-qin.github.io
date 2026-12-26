@@ -1,11 +1,11 @@
-import GameState from './gameState'
-import Ship from '../entities/ship'
-import Alien from '../entities/alien'
-import Bullet from '../entities/bullet'
-import Rock from '../entities/rock'
-import Explosion from '../entities/explosion'
-import SpaceInvadersUtils from '../spaceInvadersUtils'
-import SpecialAlien from '../entities/specialAlien'
+import GameState from './gameState.jsx'
+import Ship from '../entities/ship.jsx'
+import Alien from '../entities/alien.jsx'
+import Bullet from '../entities/bullet.jsx'
+import Rock from '../entities/rock.jsx'
+import Explosion from '../entities/explosion.jsx'
+import SpaceInvadersUtils from '../spaceInvadersUtils.jsx'
+import SpecialAlien from '../entities/specialAlien.jsx'
 
 class PlayingState extends GameState {
   constructor(initialState) {

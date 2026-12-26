@@ -1,5 +1,5 @@
-import GameState from './gameState'
-import Images from '../assets/images'
+import GameState from './gameState.jsx'
+import Images from '../assets/images.jsx'
 
 class MenuState extends GameState {
   constructor(initialState) {

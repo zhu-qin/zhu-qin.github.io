@@ -1,7 +1,7 @@
 import React from 'react';
-import LeftPanel from './left_panel';
-import RightPanel from './right_panel';
-import Game from './tetris_game';
+import LeftPanel from './left_panel.jsx';
+import RightPanel from './right_panel.jsx';
+import Game from './tetris_game.jsx';
 
 class BlocksView extends React.Component {
   constructor(props){

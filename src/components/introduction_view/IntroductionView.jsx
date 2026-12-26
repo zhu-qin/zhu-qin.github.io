@@ -1,5 +1,5 @@
 import React from 'react';
-import IntroductionLeftPanel from './IntroductionLeftPanel.js';
+import IntroductionLeftPanel from './IntroductionLeftPanel.jsx';
 
 const links = [
   <a key={'github'} className={'links intro-link'} href='https://github.com/zhu-qin'>Github</a>,

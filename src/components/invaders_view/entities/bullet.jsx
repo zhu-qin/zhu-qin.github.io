@@ -1,5 +1,5 @@
-import Entity from './entity.js'
-import Images from '../assets/images.js'
+import Entity from './entity.jsx'
+import Images from '../assets/images.jsx'
 
 class Bullet extends Entity {
   constructor(initialState) {

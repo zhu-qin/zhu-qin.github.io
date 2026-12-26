@@ -1,6 +1,6 @@
-import Entity from './entity'
-import Images from '../assets/images'
-import Bullet from './bullet'
+import Entity from './entity.jsx'
+import Images from '../assets/images.jsx'
+import Bullet from './bullet.jsx'
 
 class Alien extends Entity {
   constructor(initialState) {

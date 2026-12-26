@@ -1,7 +1,7 @@
-import Entity from './entity'
-import Bullet from './bullet'
-import Explosion from './explosion'
-import Images from '../assets/images'
+import Entity from './entity.jsx'
+import Bullet from './bullet.jsx'
+import Explosion from './explosion.jsx'
+import Images from '../assets/images.jsx'
 
 class Ship extends Entity {
   constructor(initialState) {

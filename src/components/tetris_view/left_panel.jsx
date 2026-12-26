@@ -1,7 +1,7 @@
 import React from 'react';
 
-import ControlButton from './control_button';
-import Links from '../Links.js';
+import ControlButton from './control_button.jsx';
+import Links from '../Links.jsx';
 
 class LeftPanel extends React.Component {
   constructor(props) {

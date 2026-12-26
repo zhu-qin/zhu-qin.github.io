@@ -1,5 +1,5 @@
-import Piece from './piece';
-import CONSTANTS from './constants';
+import Piece from './piece.jsx';
+import CONSTANTS from './constants.jsx';
 
 class TetrisGame {
   constructor(view) {

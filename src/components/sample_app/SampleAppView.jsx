@@ -1,6 +1,6 @@
 import React from 'react';
 // import LeftPanelIntro from '../intro/left_panel_intro';
-import IntroductionLeftPanel from '../introduction_view/IntroductionLeftPanel.js'
+import IntroductionLeftPanel from '../introduction_view/IntroductionLeftPanel.jsx'
 
 
 

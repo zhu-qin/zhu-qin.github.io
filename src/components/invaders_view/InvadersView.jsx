@@ -1,7 +1,7 @@
 import React from 'react'
-import StateManager from './stateManager.js'
-import Images from './assets/images.js'
-import LeftPanelSpaceInvaders from './left_panel_space_invaders.js'
+import StateManager from './stateManager.jsx'
+import Images from './assets/images.jsx'
+import LeftPanelSpaceInvaders from './left_panel_space_invaders.jsx'
 
 let imagesLoaded = false;
 
