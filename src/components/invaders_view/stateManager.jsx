@@ -16,7 +16,6 @@ class StateManager {
     this.reactView = init.reactView
     this.running = false
     this.forceUpdate = undefined
-    this.showMenu()
   }
 
   showMenu() {

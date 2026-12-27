@@ -1,60 +1,74 @@
-import React from 'react'
-import StateManager from './stateManager.jsx'
-import Images from './assets/images.jsx'
-import LeftPanelSpaceInvaders from './left_panel_space_invaders.jsx'
+import { useEffect, useRef, useState } from 'react';
+import StateManager from './stateManager.jsx';
+import Images from './assets/images.jsx';
+import LeftPanelSpaceInvaders from './left_panel_space_invaders.jsx';
 
 let imagesLoaded = false;
+let loadingPromise = null;
 
-class InvadersView extends React.Component {
-  constructor(props) {
-    super(props)
-    this.state = {}
-  }
+function InvadersView() {
+  const [game, setGame] = useState(null);
+  const canvasRef = useRef(null);
+  const gameRef = useRef(null);
 
-  componentDidMount() {
-    let canvas = document.getElementById('canvas')
-    let ctx = canvas.getContext('2d');
-    ctx.font = "24px serif";
-    ctx.fillStyle = "#fff";
-    // ctx.strokeStyle = "black";
+  useEffect(() => {
+    let isActive = true;
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!ctx) return;
+
+    ctx.font = '24px serif';
+    ctx.fillStyle = '#fff';
 
     if (!localStorage.highScores) {
-      localStorage.highScores = "0";
+      localStorage.highScores = '0';
     }
 
-    if (!imagesLoaded){
-      Images.loadImages(ctx, () => {
-        imagesLoaded = true
-        this.startGame(ctx)
-      })
+    const startGame = () => {
+      if (!isActive) return;
+
+      // Clean up any prior instance before creating a new one
+      gameRef.current?.unMountGame();
+
+      const nextGame = new StateManager({ context: ctx, reactView: null });
+      nextGame.showMenu();
+      gameRef.current = nextGame;
+      setGame(nextGame);
+    };
+
+    if (imagesLoaded) {
+      startGame();
     } else {
-      this.startGame(ctx)
+      if (!loadingPromise) {
+        loadingPromise = Images.loadImages(ctx)
+          .then(() => {
+            imagesLoaded = true;
+          })
+          .catch((err) => {
+            loadingPromise = null; // Allow retry if a load fails
+            console.error('Failed to load Space Invaders images:', err);
+          });
+      }
+      loadingPromise.then(() => {
+        if (imagesLoaded) startGame();
+      });
     }
-  }
 
-  startGame(ctx) {
-    this.state.game = new StateManager({ context: ctx, reactView: this })
-    this.state.game.showMenu()
-    this.panel = <LeftPanelSpaceInvaders game={this.state.game} />
-    this.forceUpdate()
-  }
+    return () => {
+      isActive = false;
+      gameRef.current?.unMountGame();
+      gameRef.current = null;
+    };
+  }, []);
 
-  componentWillUnmount() {
-    this.state.game.unMountGame()
-  }
-
-  render() {
-    let canvas = <canvas id="canvas" height="600" width="800"></canvas>
-      return (
-          <div className="game-wrapper">
-            {this.panel}
-            <div className="gameview">
-              {canvas}
-            </div>
-          </div>
-      )
-  }
-
+  return (
+    <div className="game-wrapper">
+      {game && <LeftPanelSpaceInvaders game={game} />}
+      <div className="gameview">
+        <canvas ref={canvasRef} id="canvas" height="600" width="800" />
+      </div>
+    </div>
+  );
 }
 
-export default InvadersView
+export default InvadersView;

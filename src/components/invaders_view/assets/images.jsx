@@ -1,4 +1,4 @@
-let imageFiles = [
+const imageFiles = [
   'explosion',
   'ship',
   'ship_bullet',
@@ -11,20 +11,31 @@ let imageFiles = [
 ];
 
 const Images = {
-  loading: 0,
-  loadImages: function(ctx, startGame){
-    imageFiles.forEach((imageName)=>{
-      let img = new Image();
-      img.onload = function () {
-        Images[imageName] = img;
-        Images.loading += 1;
-        ctx.fillText("LOADING...", 350, 300);
-        if (Images.loading === imageFiles.length) {
-          startGame();
+  loadImages(ctx) {
+    if (ctx) {
+      ctx.fillText("LOADING...", 350, 300);
+    }
+
+    const promises = imageFiles.map((imageName) => {
+      return new Promise((resolve, reject) => {
+        // Return immediately if already loaded on a React Strict Mode remount
+        if (Images[imageName]) {
+          resolve(Images[imageName]);
+          return;
         }
-      };
-      img.src = `src/components/invaders_view/assets/images/${imageName}.png`;
+
+        const img = new Image();
+        img.onload = () => {
+          Images[imageName] = img;
+          resolve(img);
+        };
+        img.onerror = () => {
+          reject(new Error(`Failed to load image: ${imageName}.png`));
+        };
+        img.src = `src/components/invaders_view/assets/images/${imageName}.png`;
+      });
     });
+    return Promise.all(promises);
   }
 };
 
