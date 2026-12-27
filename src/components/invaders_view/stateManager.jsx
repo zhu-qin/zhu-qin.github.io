@@ -25,9 +25,12 @@ class StateManager {
 
   unMountGame() {
     this.running = false
+    if (this.interval) {
+      clearInterval(this.interval)
+      this.interval = null
+    }
     this.keyManager.clearKeyListeners()
   }
-
   setMenuState(){
     this.currentState = this.menuState
     this.keyManager.addStartListener()
@@ -60,27 +63,15 @@ class StateManager {
 
   run() {
     this.running = true;
-    // let timeNow = Date.now(),
-    //     millisecondsPerFrame = (1000/60),
-    //     timeDelta = 0,
-    //     nextTime = undefined
     this.interval = setInterval(() => {
-        // nextTime = Date.now()
-        // timeDelta += (nextTime - timeNow)
-        // timeNow = nextTime
-
           if (this.running) {
             this.forceUpdate()
-            // this.preTick()
             this.tick()
             this.render()
-            // this.postRender()
           } else {
             clearInterval(this.interval)
+            this.interval = null;
           }
-
-        //   timeDelta -= millisecondsPerFrame
-
     }, 1000/60)
   }
 
