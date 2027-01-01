@@ -63,6 +63,7 @@ class World {
     currentLevel: number = 1;
 
     constructor(handler: Handler) {
+        this.resetToLevelOne();
         this.handler = handler
         this.handler.setWorld(this);
         this.loadWorld(WorldOne);
@@ -70,7 +71,6 @@ class World {
         this.createStaticEntities();
         this.collisionBox = new CollisionBox(handler);
         this.addPlayer();
-        this.resetToLevelOne();
     }
 
     addPlayer() {
