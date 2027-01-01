@@ -77,3 +77,7 @@ video {
   width: 50%;
   margin: auto;
 }
+
+.links.active {
+    background-color: rgba(8, 103, 77, 0.3);
+}
