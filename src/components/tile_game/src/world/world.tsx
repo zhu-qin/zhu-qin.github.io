@@ -70,7 +70,7 @@ class World {
         this.createStaticEntities();
         this.collisionBox = new CollisionBox(handler);
         this.addPlayer();
-
+        this.resetToLevelOne();
     }
 
     addPlayer() {
@@ -87,7 +87,6 @@ class World {
         EnemyPortal.numberOfZombieBombers = 2;
         EnemyFire.levelDamage = 4;
         this.currentLevel = 1;
-
     }
 
     createStaticEntities() {

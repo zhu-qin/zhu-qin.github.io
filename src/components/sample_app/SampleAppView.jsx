@@ -1,5 +1,4 @@
 import React from 'react';
-// import LeftPanelIntro from '../intro/left_panel_intro';
 import IntroductionLeftPanel from '../introduction_view/IntroductionLeftPanel.jsx'
 
 
@@ -22,8 +21,7 @@ class SampleAppView extends React.Component {
           <div className="gameview">
             <div className="intro-wrapper">
               <div style={textStyle}>
-                This application was built with Polymer.JS and Redux.<br></br>
-                Using the latest web components standards, the application is event driven, declarative, and focused on user experience.
+                This application was built as a digital asset management tool.<br></br>
               </div>
               <video src="src/assets/nuxeo_app.mp4" controls></video>
             </div>

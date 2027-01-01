@@ -22,7 +22,6 @@ class Game {
     mouseManager: MouseManager;
     gameCamera: GameCamera;
     ui: UI;
-    isPaused: boolean = true;
 
     lastFrameTime = 0;
     fpsInterval = 1000 / 60;
