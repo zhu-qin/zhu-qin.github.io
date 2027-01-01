@@ -80,12 +80,11 @@ class Game {
         this.running = false;
     }
 
-    // Call this inside your React useEffect cleanup function
     destroy() {
         this.destroyed = true;
         this.stop();
-        this.keyManager.destroy();
-        // If MouseManager attaches window/canvas listeners, call this.mouseManager.destroy() here too
+        this.keyManager?.destroy();
+        this.mouseManager?.destroy();
     }
 
     restart() {
